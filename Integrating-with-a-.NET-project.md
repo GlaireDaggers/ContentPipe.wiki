@@ -34,8 +34,8 @@ This is extremely similar to the post-build step approach, but you'd put the com
 
 ```
 "./Tools/ContentPipe/MyContentPipe.exe" "./Content/" "./bin/Content/"
-xcopy /s /d "./bin/Content/" "./MyGameProject/bin/x64/Debug/"
-xcopy /s /d "./bin/Content/" "./MyGameProject/bin/x64/Release/"
+xcopy /s /d /y "./bin/Content/" "./MyGameProject/bin/x64/Debug/"
+xcopy /s /d /y "./bin/Content/" "./MyGameProject/bin/x64/Release/"
 ```
 
 Now executing this batch file will build content to an intermediate folder, and then copy that folder's contents into the project's Debug|x64 and Release|x64 output directories, only updating files which are newer. Thus, iteration would involve: copy newer asset into Content folder, click the BuildContent script, and let the game pick up and reload the updated content.
