@@ -33,9 +33,9 @@ One reason to do it this way is if your game supports hot-reloading assets. Bein
 This is extremely similar to the post-build step approach, but you'd put the command in a .bat or .sh file instead. For example, a BuildContent.bat file in the same directory of the SLN file could look something like:
 
 ```
-"./Tools/ContentPipe/MyContentPipe.exe" "./Content/" "./bin/Content/"
-xcopy /s /d /y "./bin/Content/" "./MyGameProject/bin/x64/Debug/"
-xcopy /s /d /y "./bin/Content/" "./MyGameProject/bin/x64/Release/"
+".\\Tools\\ContentPipe\\MyContentPipe.exe" ".\\Content\\" ".\\bin\\Content\\"
+xcopy /s /d /y ".\\bin\\Content\\" ".\\MyGameProject\\bin\\x64\\Debug\\"
+xcopy /s /d /y ".\\bin\\Content\\" ".\\MyGameProject\\bin\\x64\\Release\\"
 ```
 
 Now executing this batch file will build content to an intermediate folder, and then copy that folder's contents into the project's Debug|x64 and Release|x64 output directories, only updating files which are newer. Thus, iteration would involve: copy newer asset into Content folder, click the BuildContent script, and let the game pick up and reload the updated content.
